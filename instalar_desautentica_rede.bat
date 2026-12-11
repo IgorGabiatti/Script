@@ -1,13 +1,15 @@
 @echo off
 rem Instala a tarefa UFN-desautentica-rede. Executar como administrador, com a maquina descongelada.
+echo %date% %time% inicio >> "C:\Windows\Temp\ufn-instala.log"
 fltmc >nul 2>&1
 if errorlevel 1 (
-    echo ERRO: execute este arquivo como administrador.
+    echo ERRO: execute este arquivo como administrador. >> "C:\Windows\Temp\ufn-instala.log"
     exit /b 1
 )
-powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$c = Get-Content -LiteralPath '%~f0' -Raw; Invoke-Expression ($c -split '#PS_INICIO#\r?\n')[-1]"
-exit /b %errorlevel%
-
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$c = Get-Content -LiteralPath '%~f0' -Raw; Invoke-Expression ($c -split '#PS_INICIO#\r?\n')[-1]" >> "C:\Windows\Temp\ufn-instala.log" 2>&1
+set RC=%errorlevel%
+echo %date% %time% codigo %RC% >> "C:\Windows\Temp\ufn-instala.log"
+exit /b %RC%
 #PS_INICIO#
 $ErrorActionPreference = 'Stop'
 try {
