@@ -1,0 +1,12 @@
+@echo off
+:: Troque pelo endereço que você quer
+set URL=http://rede.ufn.edu.br
+
+:: Ao abrir o Chrome, abrir uma lista de URLs especificas (valor 4)
+reg add "HKLM\SOFTWARE\Policies\Google\Chrome" /v RestoreOnStartup /t REG_DWORD /d 4 /f
+reg add "HKLM\SOFTWARE\Policies\Google\Chrome\RestoreOnStartupURLs" /v 1 /t REG_SZ /d "%URL%" /f
+
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Edge" /v RestoreOnStartup /t REG_DWORD /d 4 /f
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Edge\RestoreOnStartupURLs" /v 1 /t REG_SZ /d "%URL%" /f
+
+echo Politica aplicada. Feche e abra o Chrome para testar.
