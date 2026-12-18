@@ -1,5 +1,6 @@
 @echo off
-:: Troque pelo endereço que você quer
+:: Script para computadores que estao no dominio AD
+:: Altere para o endeco desejavel
 set URL=http://rede.ufn.edu.br
 
 :: ===== GOOGLE CHROME =====
